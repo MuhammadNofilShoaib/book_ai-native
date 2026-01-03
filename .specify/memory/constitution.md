@@ -1,55 +1,51 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+SYNC IMPACT REPORT:
+Version change: N/A → 1.0.0
+Modified principles: N/A (new constitution)
+Added sections: All sections (new constitution)
+Removed sections: N/A
+Templates requiring updates:
+- .specify/templates/plan-template.md ⚠ pending - Need to ensure "Constitution Check" section aligns with Physical AI principles
+- .specify/templates/spec-template.md ⚠ pending - Need to ensure scope/requirements align with robotics textbook content constraints
+- .specify/templates/tasks-template.md ⚠ pending - Need to ensure task categorization reflects textbook development principles
+- .specify/templates/commands/*.md ⚠ pending - No specific command templates found
+- README.md ⚠ pending - No README file found
+Follow-up TODOs: None
+-->
+# AI-Native Textbook — Physical AI & Humanoid Robotics Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Physical Grounding
+All explanations and implementations must respect real-world physics, latency, sensor noise, actuator limits, and hardware constraints. Content must acknowledge the gap between simulation and reality, ensuring readers understand the practical limitations of robotic systems.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Technical Accuracy
+ROS 2, Gazebo, Unity, NVIDIA Isaac Sim, and Isaac ROS concepts must strictly align with official documentation and real-world usage. All code snippets, API references, and hardware capabilities must be verified against current SDKs and documentation.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Embodied Intelligence Focus
+Emphasize perception–action loops, sensor fusion, control, and planning over abstract AI theory. Content must prioritize the integration of digital intelligence (LLMs, planners, perception models) with embodied intelligence (robots, sensors, actuators, and physics).
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Spec-Driven Structure
+Every chapter must follow a consistent, machine-readable structure with 10 required sections: Learning Objectives, Conceptual Overview, System Architecture, Core Technologies, Implementation Details, Practical Example, Failure Modes & Debugging, Hardware & Compute Considerations, Summary, and Further Reading.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### AI-Native Pedagogy
+Content must be modular, retrievable, and suitable for AI-assisted learning systems. Chapters should be structured for indexing, chunking, and reasoning by AI systems while maintaining pedagogical coherence for human readers.
 
-### [PRINCIPLE_6_NAME]
+### No Hallucination Policy
+If a concept, API, or hardware capability is uncertain, it must be explicitly labeled as experimental or hypothetical. All content must distinguish clearly between simulation vs real-world deployment, training vs inference, and cloud vs edge execution.
 
+## Content Constraints and Technical Scope
 
-[PRINCIPLE__DESCRIPTION]
+IN SCOPE: ROS 2 (nodes, topics, services, actions, rclpy), URDF/SDF for humanoid robots, Gazebo physics simulation, Unity for visualization and interaction, NVIDIA Isaac Sim and Isaac ROS, Visual SLAM, navigation, perception pipelines, Vision-Language-Action (VLA) concepts, Voice-to-action pipelines using speech recognition and LLM planning.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+OUT OF SCOPE: Mechanical manufacturing of robots, low-level motor driver electronics, non-humanoid industrial robotics, speculative AGI or consciousness discussions.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow and Quality Standards
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+All code snippets must be realistic and consistent with ROS 2 (Python preferred). Content must assume familiarity with Python and basic AI concepts, introduce robotics concepts from first principles when needed, and gradually increase complexity from simulation to embodied deployment. Use precise terminology appropriate for engineering education with clear, concise, and technical language that is explanatory rather than promotional.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All content must follow the prescribed 10-section chapter structure. Each chapter must be technically accurate, reproducible by readers, and distinguish clearly between simulation and real-world deployment. Content must be suitable for use as a university-level or professional training course. Any deviations from these principles require explicit approval and documentation.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-02 | **Last Amended**: 2026-01-02

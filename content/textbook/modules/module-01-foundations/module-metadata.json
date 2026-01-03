@@ -1,0 +1,19 @@
+{
+  "id": "module-01-foundations",
+  "module_number": 1,
+  "title": "Foundations of Physical AI & Embodied Intelligence",
+  "subtitle": "Understanding the difference between digital and embodied intelligence",
+  "description": "This module introduces the fundamental concepts that differentiate digital AI from embodied intelligence, covering physics constraints, sensorimotor coupling, and real-world challenges.",
+  "learning_outcomes": [
+    "Define embodied intelligence",
+    "Identify physics constraints in robotic systems",
+    "Compare digital AI to embodied AI"
+  ],
+  "prerequisites": [
+    "Basic understanding of AI concepts",
+    "Familiarity with programming concepts"
+  ],
+  "chapters_count": 2,
+  "estimated_duration_hours": 8,
+  "difficulty_level": "intermediate"
+}

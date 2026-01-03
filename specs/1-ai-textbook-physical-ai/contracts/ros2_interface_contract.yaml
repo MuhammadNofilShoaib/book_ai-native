@@ -1,0 +1,337 @@
+# ROS 2 Interface Contract: Humanoid Robot Control
+
+**Module**: The Robotic Nervous System (ROS 2)
+**Chapter**: ROS 2 for Humanoid Control Systems
+**Date**: 2026-01-02
+**ROS 2 Distribution**: Humble Hawksbill
+**Compatibility**: Iron Irwini
+
+## Overview
+
+This contract defines the ROS 2 interface specifications for humanoid robot control systems. It outlines the required nodes, topics, services, actions, and parameters that must be implemented for humanoid robot control applications.
+
+## Node Architecture
+
+### Core Control Nodes
+
+#### 1. joint_state_publisher
+**Type**: `joint_state_publisher/joint_state_publisher`
+**Purpose**: Publish joint states from robot description or hardware interface
+
+**Published Topics**:
+- `joint_states` (`sensor_msgs/JointState`) - Current joint positions, velocities, and efforts
+
+**Subscribed Topics**:
+- `robot_description` (`std_msgs/String`) - Robot description in URDF format
+
+**Parameters**:
+- `rate` (double, default: 50.0) - Publication rate in Hz
+- `use_mimic_joint` (bool, default: true) - Use mimic joint relationships
+- `publish_default_efforts` (bool, default: false) - Publish zero efforts if not provided
+
+#### 2. robot_state_publisher
+**Type**: `robot_state_publisher/robot_state_publisher`
+**Purpose**: Publish static and dynamic transforms from robot description
+
+**Published Topics**:
+- `tf` (`tf2_msgs/TFMessage`) - Dynamic transforms
+- `tf_static` (`tf2_msgs/TFMessage`) - Static transforms
+
+**Subscribed Topics**:
+- `joint_states` (`sensor_msgs/JointState`) - Joint positions for transform calculation
+- `robot_description` (`std_msgs/String`) - Robot description in URDF format
+
+**Parameters**:
+- `publish_frequency` (double, default: 50.0) - Transform publication rate
+- `use_tf_static` (bool, default: true) - Use static transforms for fixed joints
+- `ignore_timestamp` (bool, default: false) - Ignore joint state timestamps
+
+#### 3. humanoid_controller_manager
+**Type**: `controller_manager/controller_manager`
+**Purpose**: Manage hardware interface and robot controllers
+
+**Published Topics**:
+- `rosout` (`rcl_interfaces/Log`) - Log messages
+- Controller-specific topics (varies by controller type)
+
+**Subscribed Topics**:
+- Hardware interface topics (varies by hardware)
+
+**Services**:
+- `list_controllers` (`controller_manager_msgs/ListControllers`) - List available controllers
+- `list_controller_types` (`controller_manager_msgs/ListControllerTypes`) - List controller types
+- `load_controller` (`controller_manager_msgs/LoadController`) - Load a controller
+- `configure_controller` (`controller_manager_msgs/ConfigureController`) - Configure a controller
+- `switch_controller` (`controller_manager_msgs/SwitchController`) - Switch controllers
+- `unload_controller` (`controller_manager_msgs/UnloadController`) - Unload a controller
+
+**Actions**:
+- None
+
+**Parameters**:
+- `update_rate` (int, default: 100) - Controller update rate in Hz
+- `use_sim_time` (bool, default: false) - Use simulation time
+
+## Joint Trajectory Control Interface
+
+### joint_trajectory_controller
+**Type**: `joint_trajectory_controller/JointTrajectoryController`
+
+**Published Topics**:
+- `controller_state` (`control_msgs/msg/JointTrajectoryControllerState`) - Controller state
+- `joint_trajectory_controller/status` (`action_msgs/msg/GoalStatusArray`) - Action goal status
+
+**Subscribed Topics**:
+- `joint_states` (`sensor_msgs/msg/JointState`) - Feedback from joints
+- `joint_trajectory_controller/joint_trajectory` (`trajectory_msgs/msg/JointTrajectory`) - Trajectory commands
+
+**Services**:
+- `joint_trajectory_controller/enable` (`std_srvs/srv/SetBool`) - Enable/disable controller
+- `joint_trajectory_controller/halt` (`std_srvs/srv/Empty`) - Halt controller
+
+**Actions**:
+- `joint_trajectory_controller/follow_joint_trajectory` (`control_msgs/action/FollowJointTrajectory`) - Execute joint trajectory
+
+**Configuration Example**:
+```yaml
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+joint_trajectory_controller:
+  ros__parameters:
+    joints:
+      - left_hip_joint
+      - left_knee_joint
+      - left_ankle_joint
+      - right_hip_joint
+      - right_knee_joint
+      - right_ankle_joint
+      - left_shoulder_joint
+      - left_elbow_joint
+      - right_shoulder_joint
+      - right_elbow_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+```
+
+## Mobile Base Control Interface
+
+### diff_drive_controller
+**Type**: `diff_drive_controller/DiffDriveController`
+
+**Published Topics**:
+- `odometry` (`nav_msgs/msg/Odometry`) - Odometry data
+- `tf` (`tf2_msgs/TFMessage`) - Base-to-odometry transform
+- `velocity_states` (`std_msgs/msg/Float64MultiArray`) - Velocity feedback
+
+**Subscribed Topics**:
+- `cmd_vel` (`geometry_msgs/msg/Twist`) - Velocity commands
+- `joint_states` (`sensor_msgs/msg/JointState`) - Joint feedback
+
+**Services**:
+- None
+
+**Actions**:
+- None
+
+**Parameters**:
+- `left_wheel_names` (string_array) - Names of left wheels
+- `right_wheel_names` (string_array) - Names of right wheels
+- `wheel_separation` (double) - Distance between left and right wheels
+- `wheel_radius` (double) - Radius of wheels
+- `odom_publish_rate` (double, default: 50.0) - Odometry publication rate
+
+## Sensor Interfaces
+
+### IMU Sensor
+**Published Topic**: `imu/data` (`sensor_msgs/Imu`)
+**Message Fields**:
+- `header` - Timestamp and frame ID
+- `orientation` - Orientation as quaternion
+- `orientation_covariance` - Covariance matrix for orientation
+- `angular_velocity` - Angular velocity vector
+- `angular_velocity_covariance` - Covariance matrix for angular velocity
+- `linear_acceleration` - Linear acceleration vector
+- `linear_acceleration_covariance` - Covariance matrix for linear acceleration
+
+### Camera Interface
+**Published Topic**: `camera/image_raw` (`sensor_msgs/Image`)
+**Message Fields**:
+- `header` - Timestamp and frame ID
+- `height`, `width` - Image dimensions
+- `encoding` - Pixel encoding (e.g., "rgb8", "bgr8", "mono8")
+- `is_bigendian` - Endianness flag
+- `step` - Full row length in bytes
+- `data` - Image data array
+
+**Published Topic**: `camera/camera_info` (`sensor_msgs/CameraInfo`)
+**Message Fields**:
+- `header` - Timestamp and frame ID
+- `height`, `width` - Image dimensions
+- `distortion_model` - Distortion model (e.g., "plumb_bob")
+- `d` - Distortion coefficients
+- `k` - Camera matrix
+- `r` - Rectification matrix
+- `p` - Projection matrix
+
+## Navigation Interface
+
+### Move Base Action
+**Action**: `move_base` (`nav_msgs/action/MoveBase`)
+**Goal Message**:
+- `target_pose` (`geometry_msgs/PoseStamped`) - Target pose with frame and timestamp
+
+**Result Message**:
+- `result_code` (int8) - Result code (SUCCESS=1, FAILURE=0)
+
+**Feedback Message**:
+- `base_position` (`geometry_msgs/PoseStamped`) - Current robot position
+
+## Service Interfaces
+
+### Parameter Services
+All nodes should support the standard parameter services:
+- `get_parameters` (`rcl_interfaces/srv/GetParameters`) - Get parameter values
+- `set_parameters` (`rcl_interfaces/srv/SetParameters`) - Set parameter values
+- `list_parameters` (`rcl_interfaces/srv/ListParameters`) - List available parameters
+
+### Custom Services
+#### get_robot_state
+**Service Type**: `std_srvs/srv/Trigger`
+**Purpose**: Get current robot state summary
+**Request**: Empty
+**Response**:
+- `success` (bool) - True if successful
+- `message` (string) - Status message
+
+#### set_robot_mode
+**Service Type**: `std_srvs/srv/SetBool`
+**Purpose**: Set robot operational mode
+**Request**:
+- `data` (bool) - True for operational, False for safe/standby
+**Response**:
+- `success` (bool) - True if successful
+- `message` (string) - Status message
+
+## Action Interfaces
+
+### Head Control Action
+**Action**: `look_at` (`control_msgs/action/FollowJointTrajectory`)
+**Purpose**: Control head/neck joints to look at a specific point
+
+**Goal**:
+- `trajectory` (`trajectory_msgs/JointTrajectory`) - Head joint trajectory
+
+**Feedback**:
+- `desired` (`control_msgs/JointTrajectoryControllerState`) - Desired state
+- `actual` (`control_msgs/JointTrajectoryControllerState`) - Actual state
+- `error` (`control_msgs/JointTrajectoryControllerState`) - Error state
+
+## Frame Conventions
+
+### TF Tree Structure
+```
+map (world origin)
+└── odom (odometry frame)
+    └── base_link (robot base)
+        ├── base_footprint (projection of base on ground)
+        ├── imu_link (IMU sensor frame)
+        ├── camera_link (camera optical frame)
+        │   └── camera_optical_frame
+        ├── left_hip
+        │   ├── left_knee
+        │   └── left_ankle
+        ├── right_hip
+        │   ├── right_knee
+        │   └── right_ankle
+        ├── left_shoulder
+        │   ├── left_elbow
+        │   └── left_wrist
+        └── right_shoulder
+            ├── right_elbow
+            └── right_wrist
+```
+
+### Standard Frame Names
+- `base_link` - Robot base coordinate frame
+- `base_footprint` - Robot base projected on ground
+- `odom` - Odometry reference frame
+- `map` - Global map reference frame
+- `camera_link` - Physical camera mounting point
+- `camera_optical_frame` - Optical frame (Z forward, X right, Y down)
+
+## Quality of Service (QoS) Settings
+
+### Default QoS for Topics
+- **Joint States**: Reliable, 10 depth
+- **Sensor Data**: Best effort, 5 depth
+- **Commands**: Reliable, 1 depth
+- **Odometry**: Reliable, 10 depth
+
+### Default QoS for Services
+- **All Services**: Reliable, 10s timeout
+
+### Default QoS for Actions
+- **Goals**: Reliable
+- **Results**: Reliable
+- **Feedback**: Best effort
+
+## Validation Criteria
+
+### Interface Compliance
+- All required topics, services, and actions must be available
+- Message types must match contract specifications
+- Frame IDs must follow TF conventions
+- QoS settings must match recommended values
+
+### Performance Requirements
+- Joint state publication: minimum 50Hz
+- Control command response: maximum 20ms delay
+- Sensor data processing: maximum 100ms delay
+- Action goal completion: within specified timeout
+
+### Safety Requirements
+- All controllers must have safety limits
+- Emergency stop capability must be available
+- Joint position and velocity limits must be enforced
+- Collision avoidance interfaces must be available
+
+## Example Launch File
+
+```xml
+<launch>
+  <!-- Robot State Publisher -->
+  <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher">
+    <param name="publish_frequency" value="50.0"/>
+  </node>
+
+  <!-- Joint State Publisher -->
+  <node pkg="joint_state_publisher" exec="joint_state_publisher" name="joint_state_publisher">
+    <param name="rate" value="50.0"/>
+  </node>
+
+  <!-- Controller Manager -->
+  <node pkg="controller_manager" exec="ros2_control_node" name="controller_manager">
+    <param name="update_rate" value="100"/>
+  </node>
+
+  <!-- Load Controllers -->
+  <node pkg="controller_manager" exec="spawner" name="joint_trajectory_controller_spawner"
+        args="joint_trajectory_controller"/>
+  <node pkg="controller_manager" exec="spawner" name="diff_drive_controller_spawner"
+        args="diff_drive_controller"/>
+
+</launch>
+```
+
+## Migration Notes
+
+### From ROS 1 to ROS 2
+- Topic/service names remain the same
+- Message types are compatible with few exceptions
+- Parameter handling follows ROS 2 conventions
+- Launch files use XML format instead of XML

@@ -1,0 +1,41 @@
+{
+  "id": "ch02-physics-constraints",
+  "chapter_number": 2,
+  "title": "Physics Constraints in Robotic Systems",
+  "subtitle": "Understanding real-world limitations in robotic control",
+  "module_id": "module-01-foundations",
+  "learning_objectives": [
+    {
+      "id": "lo-001",
+      "text": "Identify and explain key physics constraints in robotic systems",
+      "measurable_indicator": "Student can list at least 5 physics constraints and their impact on robot behavior"
+    },
+    {
+      "id": "lo-002",
+      "text": "Analyze how physics constraints affect robot motion planning",
+      "measurable_indicator": "Student can calculate motion constraints for a simple robotic system"
+    },
+    {
+      "id": "lo-003",
+      "text": "Implement basic physics-aware control strategies",
+      "measurable_indicator": "Student can write a simple controller that respects physical constraints"
+    }
+  ],
+  "estimated_duration_hours": 4,
+  "difficulty_level": "intermediate",
+  "keywords": [
+    "physics constraints",
+    "robot dynamics",
+    "motion planning",
+    "control systems",
+    "real-time constraints",
+    "actuator limits"
+  ],
+  "dependencies": [
+    "ch01-digital-vs-embodied"
+  ],
+  "sections_count": 10,
+  "code_examples_count": 2,
+  "diagrams_count": 3,
+  "last_updated": "2026-01-02T00:00:00Z"
+}

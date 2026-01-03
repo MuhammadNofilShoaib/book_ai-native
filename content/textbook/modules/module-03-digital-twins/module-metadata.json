@@ -1,0 +1,19 @@
+{
+  "id": "module-03-digital-twins",
+  "module_number": 3,
+  "title": "Digital Twins with Gazebo & Unity",
+  "subtitle": "Physics simulation for robotic systems",
+  "description": "This module covers physics simulation environments including Gazebo, Unity, and simulation-to-real-world transfer techniques.",
+  "learning_outcomes": [
+    "Understand physics simulation fundamentals",
+    "Implement robotic systems in Gazebo simulation",
+    "Design sim-to-real transfer strategies"
+  ],
+  "prerequisites": [
+    "Basic understanding of ROS 2",
+    "Familiarity with physics concepts"
+  ],
+  "chapters_count": 3,
+  "estimated_duration_hours": 12,
+  "difficulty_level": "intermediate"
+}

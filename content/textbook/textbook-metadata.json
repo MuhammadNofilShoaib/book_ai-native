@@ -1,0 +1,31 @@
+{
+  "id": "ai-textbook-physical-ai",
+  "title": "AI-Native Textbook: Physical AI & Humanoid Robotics",
+  "version": "1.0.0",
+  "description": "A comprehensive textbook on Physical AI and Humanoid Robotics",
+  "target_audience": [
+    "advanced students",
+    "engineers",
+    "researchers"
+  ],
+  "prerequisites": [
+    "Python programming",
+    "basic AI concepts",
+    "linear algebra"
+  ],
+  "learning_outcomes": [
+    "Explain the difference between digital AI and embodied intelligence",
+    "Implement ROS 2-based humanoid control architecture",
+    "Design sim-to-real humanoid robotics systems"
+  ],
+  "modules_count": 7,
+  "chapters_count": 15,
+  "estimated_duration_hours": 60,
+  "last_updated": "2026-01-02T00:00:00Z",
+  "authors": [
+    {
+      "name": "Textbook Author",
+      "role": "primary_author"
+    }
+  ]
+}

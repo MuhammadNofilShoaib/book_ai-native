@@ -1,0 +1,19 @@
+{
+  "id": "module-02-ros",
+  "module_number": 2,
+  "title": "The Robotic Nervous System (ROS 2)",
+  "subtitle": "ROS 2 as the communication framework for robotic systems",
+  "description": "This module covers ROS 2 architecture, communication patterns, nodes, topics, services, and actions, with focus on humanoid control systems.",
+  "learning_outcomes": [
+    "Understand ROS 2 architecture and communication patterns",
+    "Implement nodes, topics, services, and actions",
+    "Design ROS 2 systems for humanoid control"
+  ],
+  "prerequisites": [
+    "Basic understanding of robotic systems",
+    "Familiarity with programming concepts"
+  ],
+  "chapters_count": 3,
+  "estimated_duration_hours": 12,
+  "difficulty_level": "intermediate"
+}

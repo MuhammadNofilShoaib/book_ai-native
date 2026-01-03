@@ -1,0 +1,28 @@
+{
+  "id": "ch01-digital-vs-embodied",
+  "chapter_number": 1,
+  "title": "Digital AI vs. Embodied Intelligence",
+  "subtitle": "Understanding the fundamental differences",
+  "module_id": "module-01-foundations",
+  "learning_objectives": [
+    {
+      "id": "lo-001",
+      "text": "Explain the fundamental differences between digital AI and embodied intelligence",
+      "measurable_indicator": "Student can list at least 3 key differences in a written response"
+    }
+  ],
+  "estimated_duration_hours": 4,
+  "difficulty_level": "intermediate",
+  "keywords": [
+    "digital AI",
+    "embodied intelligence",
+    "sensorimotor coupling",
+    "physics constraints",
+    "real-time processing"
+  ],
+  "dependencies": [],
+  "sections_count": 10,
+  "code_examples_count": 0,
+  "diagrams_count": 2,
+  "last_updated": "2026-01-02T00:00:00Z"
+}
